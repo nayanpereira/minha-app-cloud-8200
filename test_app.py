@@ -6,4 +6,4 @@ def test_health_endpoint():
     assert resp.status_code == 200
     dados = resp.get_json()
     assert dados["status"] == "ok"
-    assert dados["aluno_id"] == "aluno-9999"  # falha proposital para o CI
+    assert dados["aluno_id"] == "aluno-8200"
