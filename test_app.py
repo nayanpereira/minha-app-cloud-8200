@@ -1,0 +1,9 @@
+from app import app
+
+def test_health_endpoint():
+    client = app.test_client()
+    resp = client.get("/health")
+    assert resp.status_code == 200
+    dados = resp.get_json()
+    assert dados["status"] == "ok"
+    assert dados["aluno_id"] == "aluno-9999"  # falha proposital para o CI
